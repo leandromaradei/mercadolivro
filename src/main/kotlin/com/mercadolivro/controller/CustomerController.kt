@@ -22,6 +22,7 @@ class CustomerController(
     @ResponseStatus(HttpStatus.CREATED)
     fun create(@RequestBody customer: PostCustomerRequest) {
         customerService.create(customer)
+    }
 
     @GetMapping("/{id}")
     fun getCustomer(@PathVariable id: String): CustomerModel {
@@ -32,7 +33,6 @@ class CustomerController(
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun update(@PathVariable id: String, @RequestBody customer: PutCustomerRequest) {
         customerService.update(id, customer)
-        }
     }
 
     @DeleteMapping("/{id}")
